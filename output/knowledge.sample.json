@@ -1,0 +1,234 @@
+{
+  "meta": {
+    "source_repo": "https://github.com/codejsha/spring-rest-sakila",
+    "files_analyzed": 200,
+    "classes_analyzed": 4,
+    "llm_model": "DEMO-MOCK (no API key in this sandbox \u2014 run main.py with your OPENAI_API_KEY for real narrative text)",
+    "llm_batches_used": 1
+  },
+  "overview": {
+    "project_overview": "A fake project overview.",
+    "key_technologies_observed": [
+      "Spring Boot"
+    ],
+    "architectural_notes": "Layered architecture."
+  },
+  "classes": [
+    {
+      "name": "FilmController",
+      "kind": "class",
+      "package": "com.example.app.services.catalog.controller",
+      "file_path": "src/main/java/com/example/app/services/catalog/controller/FilmController.java",
+      "extends": null,
+      "implements": [],
+      "annotations": [
+        "@RestController",
+        "@RequestMapping",
+        "@RequiredArgsConstructor"
+      ],
+      "fields": [
+        "FilmService filmService",
+        "FilmRepresentationModelAssembler filmAssembler",
+        "FilmDetailsRepresentationModelAssembler filmDetailsAssembler",
+        "ActorRepresentationModelAssembler actorAssembler",
+        "ActorDetailsRepresentationModelAssembler actorDetailsAssembler"
+      ],
+      "description": "Fake description for FilmController",
+      "complexity_notes": "Fake complexity notes",
+      "methods": [
+        {
+          "signature": "public ResponseEntity getFilmList(String category, String releaseYear, String rating, Pageable pageable)",
+          "description": "Fake desc for getFilmList",
+          "complexity_score": 4,
+          "line_count": 13
+        },
+        {
+          "signature": "public ResponseEntity addFilm(FilmDto model)",
+          "description": "Fake desc for addFilm",
+          "complexity_score": 1,
+          "line_count": 5
+        },
+        {
+          "signature": "public ResponseEntity getFilm(Integer filmId)",
+          "description": "Fake desc for getFilm",
+          "complexity_score": 1,
+          "line_count": 6
+        },
+        {
+          "signature": "public ResponseEntity updateFilm(Integer filmId, FilmDto model)",
+          "description": "Fake desc for updateFilm",
+          "complexity_score": 1,
+          "line_count": 5
+        },
+        {
+          "signature": "public ResponseEntity deleteFilm(Integer filmId)",
+          "description": "Fake desc for deleteFilm",
+          "complexity_score": 1,
+          "line_count": 4
+        },
+        {
+          "signature": "public ResponseEntity getFilmActorList(Integer filmId, Pageable pageable)",
+          "description": "Fake desc for getFilmActorList",
+          "complexity_score": 1,
+          "line_count": 6
+        },
+        {
+          "signature": "public ResponseEntity getFilmActor(Integer filmId, Integer actorId)",
+          "description": "Fake desc for getFilmActor",
+          "complexity_score": 1,
+          "line_count": 7
+        },
+        {
+          "signature": "public ResponseEntity getFilmDetails(Integer filmId)",
+          "description": "Fake desc for getFilmDetails",
+          "complexity_score": 1,
+          "line_count": 6
+        }
+      ]
+    },
+    {
+      "name": "CategoryConverter",
+      "kind": "class",
+      "package": "com.example.app.services.catalog.domain.converter",
+      "file_path": "src/main/java/com/example/app/services/catalog/domain/converter/CategoryConverter.java",
+      "extends": null,
+      "implements": [
+        "AttributeConverter"
+      ],
+      "annotations": [
+        "@Converter"
+      ],
+      "fields": [],
+      "description": "Fake description for CategoryConverter",
+      "complexity_notes": "Fake complexity notes",
+      "methods": [
+        {
+          "signature": "public Integer convertToDatabaseColumn(Category attribute)",
+          "description": "Fake desc for convertToDatabaseColumn",
+          "complexity_score": 2,
+          "line_count": 6
+        },
+        {
+          "signature": "public Category convertToEntityAttribute(Integer dbData)",
+          "description": "Fake desc for convertToEntityAttribute",
+          "complexity_score": 2,
+          "line_count": 6
+        }
+      ]
+    },
+    {
+      "name": "FilmRepository",
+      "kind": "interface",
+      "package": "com.example.app.services.catalog.repository",
+      "file_path": "src/main/java/com/example/app/services/catalog/repository/FilmRepository.java",
+      "extends": "JpaRepository, CustomFilmRepository",
+      "implements": [],
+      "annotations": [
+        "@Repository"
+      ],
+      "fields": [],
+      "description": "Fake description for FilmRepository",
+      "complexity_notes": "Fake complexity notes",
+      "methods": [
+        {
+          "signature": "RentalRateProjection findRentalRateByFilmId(Integer filmId)",
+          "description": "Fake desc for findRentalRateByFilmId",
+          "complexity_score": 1,
+          "line_count": 2
+        }
+      ]
+    },
+    {
+      "name": "ActorService",
+      "kind": "interface",
+      "package": "com.example.app.services.catalog.service",
+      "file_path": "src/main/java/com/example/app/services/catalog/service/ActorService.java",
+      "extends": null,
+      "implements": [],
+      "annotations": [],
+      "fields": [],
+      "description": "Fake description for ActorService",
+      "complexity_notes": "Fake complexity notes",
+      "methods": [
+        {
+          "signature": "List getActorList(Pageable pageable)",
+          "description": "Fake desc for getActorList",
+          "complexity_score": 1,
+          "line_count": 2
+        },
+        {
+          "signature": "Optional getActor(Integer actorId)",
+          "description": "Fake desc for getActor",
+          "complexity_score": 1,
+          "line_count": 2
+        },
+        {
+          "signature": "List getActorDetailsList()",
+          "description": "Fake desc for getActorDetailsList",
+          "complexity_score": 1,
+          "line_count": 2
+        },
+        {
+          "signature": "Optional getActorDetails(Integer actorId)",
+          "description": "Fake desc for getActorDetails",
+          "complexity_score": 1,
+          "line_count": 2
+        },
+        {
+          "signature": "List getActorFilmList(Integer actorId, FilmDto condition, Pageable pageable)",
+          "description": "Fake desc for getActorFilmList",
+          "complexity_score": 1,
+          "line_count": 2
+        },
+        {
+          "signature": "Optional getActorFilm(Integer actorId, Integer filmId)",
+          "description": "Fake desc for getActorFilm",
+          "complexity_score": 1,
+          "line_count": 2
+        },
+        {
+          "signature": "Optional getActorFilmDetails(Integer actorId, Integer filmId)",
+          "description": "Fake desc for getActorFilmDetails",
+          "complexity_score": 1,
+          "line_count": 2
+        },
+        {
+          "signature": "List searchActorList(String name)",
+          "description": "Fake desc for searchActorList",
+          "complexity_score": 1,
+          "line_count": 2
+        },
+        {
+          "signature": "ActorDto addActor(ActorDto model)",
+          "description": "Fake desc for addActor",
+          "complexity_score": 1,
+          "line_count": 2
+        },
+        {
+          "signature": "FilmDto addActorFilm(Integer actorId, Integer filmId)",
+          "description": "Fake desc for addActorFilm",
+          "complexity_score": 1,
+          "line_count": 2
+        },
+        {
+          "signature": "ActorDto updateActor(Integer actorId, ActorDto model)",
+          "description": "Fake desc for updateActor",
+          "complexity_score": 1,
+          "line_count": 2
+        },
+        {
+          "signature": "void deleteActor(Integer actorId)",
+          "description": "Fake desc for deleteActor",
+          "complexity_score": 1,
+          "line_count": 2
+        },
+        {
+          "signature": "void removeActorFilm(Integer actorId, Integer filmId)",
+          "description": "Fake desc for removeActorFilm",
+          "complexity_score": 1,
+          "line_count": 2
+        }
+      ]
+    }
+  ]
+}
